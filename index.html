@@ -3,37 +3,24 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BUILD LAB | סטודיו לתכנון ובנייה</title>
-
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;background:#10141c;color:#edf2f7;
-  font-family:Arial,sans-serif;overflow:hidden
-}
-header{
-  height:60px;background:#191f2b;border-bottom:1px solid #303949;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 18px
-}
+body{margin:0;background:#10141c;color:#edf2f7;font-family:Arial,sans-serif;overflow:hidden}
+header{height:60px;background:#191f2b;border-bottom:1px solid #303949;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
 header h1{font-size:21px;margin:0;color:#66d9ef}
 header span{font-size:12px;color:#aab6c8}
-main{
-  display:grid;grid-template-columns:245px minmax(300px,1fr) 270px;
-  height:calc(100vh - 60px)
-}
-.panel{background:#191f2b;padding:12px;overflow:auto}
+main{display:grid;grid-template-columns:245px minmax(280px,1fr) 290px;height:calc(100vh - 60px)}
+.panel{background:#191f2b;padding:12px;overflow:auto;min-width:0}
 .left{border-left:1px solid #303949}
 .right{border-right:1px solid #303949}
 h3{font-size:15px;margin:8px 0 12px}
 h4{font-size:13px;margin:14px 0 8px;color:#66d9ef}
-button,select,input,textarea{
-  font:inherit;border:1px solid #39475a;border-radius:6px;
-  background:#242d3b;color:#f2f5f9;padding:8px;max-width:100%
-}
+button,select,input,textarea{font:inherit;border:1px solid #39475a;border-radius:6px;background:#242d3b;color:#f2f5f9;padding:8px;max-width:100%}
 button{cursor:pointer}
 button:hover{background:#35445a}
+button:disabled{opacity:.5;cursor:wait}
 .primary{background:#087f8c;border-color:#087f8c}
 .danger{background:#71343d}
 .full{width:100%;margin-bottom:7px}
@@ -44,41 +31,40 @@ input[type=checkbox]{width:auto}
 hr{border:0;border-top:1px solid #303949;margin:14px 0}
 #viewport{position:relative;min-width:0;min-height:0}
 #viewport canvas{display:block;width:100%;height:100%}
-#help{
- position:absolute;bottom:12px;right:12px;left:12px;
- background:#111923dd;padding:10px;border-radius:7px;
- font-size:12px;pointer-events:none;color:#c9d4e3
-}
-#status{font-size:12px;color:#74dfad;min-height:20px;margin:6px 0}
-.item{
- padding:9px;margin-bottom:6px;border-radius:6px;
- background:#242d3b;border:1px solid #39475a;
- cursor:pointer;font-size:13px
-}
+#help{position:absolute;bottom:12px;right:12px;left:12px;background:#111923dd;padding:10px;border-radius:7px;font-size:12px;pointer-events:none;color:#c9d4e3}
+#status{font-size:12px;color:#74dfad;min-height:20px;margin:6px 0;white-space:pre-wrap}
+.item{padding:9px;margin-bottom:6px;border-radius:6px;background:#242d3b;border:1px solid #39475a;cursor:pointer;font-size:13px}
 .item.selected{border-color:#66d9ef;background:#183c49}
 .muted{color:#98a8bd;font-size:12px;line-height:1.5}
 #partsList{font-size:12px;line-height:1.8;white-space:pre-wrap}
-#aiReply{font-size:12px;line-height:1.6;white-space:pre-wrap}
+#aiReply{font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+#properties[hidden],#emptyMessage[hidden],#snakePanel[hidden]{display:none!important}
+#snakePanel{margin:10px 0;padding:10px;background:#0a170d;border:1px solid #406d42;border-radius:9px}
+.snake-heading{display:flex;justify-content:space-between;align-items:center;color:#a7f58d;font-size:13px;margin-bottom:8px}
+#snakeCanvas{display:block;width:100%;max-width:360px;height:auto;margin:auto;border:2px solid #52754c;border-radius:3px;image-rendering:pixelated;touch-action:none}
+#snakeScore{color:#b8f7a5;font-size:12px}
+.snake-controls{display:grid;grid-template-columns:repeat(3,42px);gap:5px;justify-content:center;margin-top:9px}
+.snake-controls button{padding:7px;background:#233d25;border-color:#466d43}
+.snake-controls .empty{visibility:hidden}
+.snake-note{text-align:center;color:#8eae8c;font-size:11px;margin-top:7px}
+.ai-wait{color:#b8f7a5;animation:pulse 1s infinite alternate}
+@keyframes pulse{from{opacity:.55}to{opacity:1}}
 @media(max-width:850px){
  body{overflow:auto}
- main{height:auto;min-height:calc(100vh - 60px);
- grid-template-columns:1fr 1fr}
- #viewport{grid-column:1/-1;height:55vh;grid-row:1}
+ main{height:auto;min-height:calc(100vh - 60px);grid-template-columns:1fr 1fr}
+ #viewport{grid-column:1/-1;height:50vh;grid-row:1}
  .left,.right{border:0;border-top:1px solid #303949}
  header span{display:none}
 }
-</style>
-
-<script type="importmap">
-{
-  "imports":{
-    "three":"https://unpkg.com/three@0.160.0/build/three.module.js",
-    "three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"
-  }
+@media(max-width:520px){
+ main{grid-template-columns:1fr}
+ #viewport{grid-column:1;height:48vh}
 }
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
 </script>
 </head>
-
 <body>
 <header>
   <h1>BUILD LAB</h1>
@@ -86,117 +72,102 @@ hr{border:0;border-top:1px solid #303949;margin:14px 0}
 </header>
 
 <main>
-  <aside class="panel left">
-    <h3>ספריית חלקים</h3>
-    <button class="full primary" onclick="addPart('beam')">＋ קורת עץ</button>
-    <button class="full" onclick="addPart('board')">＋ לוח</button>
-    <button class="full" onclick="addPart('post')">＋ עמוד</button>
-    <button class="full" onclick="addPart('metal')">＋ פרופיל מתכת</button>
-    <button class="full" onclick="addPart('custom')">＋ חלק במידות אישיות</button>
+<aside class="panel left" id="catalogPanel">
+  <h3>ספריית חלקים</h3>
+  <button class="full primary" onclick="addPart('beam')">＋ קורת עץ</button>
+  <button class="full" onclick="addPart('board')">＋ לוח</button>
+  <button class="full" onclick="addPart('post')">＋ עמוד</button>
+  <button class="full" onclick="addPart('metal')">＋ פרופיל מתכת</button>
+  <button class="full" onclick="addPart('custom')">＋ חלק במידות אישיות</button>
+  <hr>
+  <h4>החלקים בפרויקט</h4>
+  <div id="partsList"></div>
+  <div class="grid2">
+    <button onclick="duplicatePart()">שכפל</button>
+    <button class="danger" onclick="deletePart()">מחק</button>
+  </div>
+  <hr>
+  <h4>תצוגה</h4>
+  <button class="full" onclick="resetCamera()">איפוס זווית מצלמה</button>
+  <label><input type="checkbox" id="gridToggle" checked onchange="grid.visible=this.checked"> הצג רשת</label>
+  <button class="full" onclick="exportCSV()">ייצוא רשימת חלקים ל־CSV</button>
+</aside>
 
-    <hr>
-    <h4>החלקים בפרויקט</h4>
-    <div id="partsList"></div>
+<section id="viewport">
+  <div id="help">לחיצה על חלק לבחירה · גרירה להזזה · לחצן ימני לסיבוב המצלמה. השתמש בידיות הצבעוניות כדי להזיז ולסובב.</div>
+</section>
+
+<aside class="panel right" id="rightPanel">
+  <h3>מאפייני החלק</h3>
+  <div id="emptyMessage" class="muted">בחר חלק מהפרויקט כדי לערוך אותו.</div>
+  <div id="properties" hidden>
+    <label>שם החלק</label><input id="partName">
+    <label>סוג חומר</label>
+    <select id="material"><option>עץ</option><option>מתכת</option><option>בטון</option><option>פלסטיק</option><option>אחר</option></select>
+    <h4>מידות (מטרים)</h4>
     <div class="grid2">
-      <button onclick="duplicatePart()">שכפל</button>
-      <button class="danger" onclick="deletePart()">מחק</button>
+      <div><label>אורך X</label><input id="dimX" type="number" min=".01" step=".01"></div>
+      <div><label>גובה Y</label><input id="dimY" type="number" min=".01" step=".01"></div>
+      <div><label>עומק Z</label><input id="dimZ" type="number" min=".01" step=".01"></div>
     </div>
-
-    <hr>
-    <h4>תצוגה</h4>
-    <button class="full" onclick="resetCamera()">איפוס זווית מצלמה</button>
-    <label><input type="checkbox" id="gridToggle" checked
-      onchange="grid.visible=this.checked"> הצג רשת</label>
-    <button class="full" onclick="exportCSV()">ייצוא רשימת חלקים ל־CSV</button>
-  </aside>
-
-  <section id="viewport">
-    <div id="help">
-      לחיצה על חלק לבחירה · גרירה להזזה · לחצן ימני לסיבוב המצלמה.
-      אפשר לבחור מצב הזזה או סיבוב בלוח הימני.
-    </div>
-  </section>
-
-  <aside class="panel right">
-    <h3>מאפייני החלק</h3>
-    <div id="emptyMessage" class="muted">בחר חלק מהפרויקט כדי לערוך אותו.</div>
-
-    <div id="properties" hidden>
-      <label>שם החלק</label>
-      <input id="partName">
-
-      <label>סוג חומר</label>
-      <select id="material">
-        <option>עץ</option>
-        <option>מתכת</option>
-        <option>בטון</option>
-        <option>פלסטיק</option>
-        <option>אחר</option>
-      </select>
-
-      <h4>מידות (מטרים)</h4>
-      <div class="grid2">
-        <div><label>אורך X</label><input id="dimX" type="number" min="0.01" step="0.01"></div>
-        <div><label>גובה Y</label><input id="dimY" type="number" min="0.01" step="0.01"></div>
-        <div><label>עומק Z</label><input id="dimZ" type="number" min="0.01" step="0.01"></div>
-      </div>
-
-      <h4>מיקום</h4>
-      <div class="grid2">
-        <div><label>X</label><input id="posX" type="number" step="0.1"></div>
-        <div><label>Y</label><input id="posY" type="number" step="0.1"></div>
-        <div><label>Z</label><input id="posZ" type="number" step="0.1"></div>
-      </div>
-
-      <h4>סיבוב (מעלות)</h4>
-      <div class="grid2">
-        <div><label>סיבוב X</label><input id="rotX" type="number" step="5"></div>
-        <div><label>סיבוב Y</label><input id="rotY" type="number" step="5"></div>
-        <div><label>סיבוב Z</label><input id="rotZ" type="number" step="5"></div>
-      </div>
-
-      <h4>חיתוכים בזווית</h4>
-      <label>חיתוך בקצה הראשון</label>
-      <select id="cutA">
-        <option value="0">ללא חיתוך</option>
-        <option value="15">15°</option>
-        <option value="30">30°</option>
-        <option value="45">45°</option>
-        <option value="60">60°</option>
-      </select>
-
-      <label>חיתוך בקצה השני</label>
-      <select id="cutB">
-        <option value="0">ללא חיתוך</option>
-        <option value="15">15°</option>
-        <option value="30">30°</option>
-        <option value="45">45°</option>
-        <option value="60">60°</option>
-      </select>
-
-      <button class="full primary" onclick="applyProperties()">החל שינויים</button>
-      <button class="full" onclick="focusSelected()">מרכז מצלמה על החלק</button>
-    </div>
-
-    <hr>
-    <h3>כלי תנועה</h3>
+    <h4>מיקום</h4>
     <div class="grid2">
-      <button onclick="setMode('translate')">הזזה</button>
-      <button onclick="setMode('rotate')">סיבוב</button>
+      <div><label>X</label><input id="posX" type="number" step=".1"></div>
+      <div><label>Y</label><input id="posY" type="number" step=".1"></div>
+      <div><label>Z</label><input id="posZ" type="number" step=".1"></div>
     </div>
-    <p class="muted">השתמש בידיות הצבעוניות כדי להזיז או לסובב את החלק בשלושה צירים.</p>
+    <h4>סיבוב (מעלות)</h4>
+    <div class="grid2">
+      <div><label>סיבוב X</label><input id="rotX" type="number" step="5"></div>
+      <div><label>סיבוב Y</label><input id="rotY" type="number" step="5"></div>
+      <div><label>סיבוב Z</label><input id="rotZ" type="number" step="5"></div>
+    </div>
+    <h4>חיתוכים בזווית</h4>
+    <label>חיתוך בקצה הראשון</label>
+    <select id="cutA"><option value="0">ללא חיתוך</option><option value="15">15°</option><option value="30">30°</option><option value="45">45°</option><option value="60">60°</option></select>
+    <label>חיתוך בקצה השני</label>
+    <select id="cutB"><option value="0">ללא חיתוך</option><option value="15">15°</option><option value="30">30°</option><option value="45">45°</option><option value="60">60°</option></select>
+    <button class="full primary" onclick="applyProperties()">החל שינויים</button>
+    <button class="full" onclick="focusSelected()">מרכז מצלמה על החלק</button>
+  </div>
 
-    <hr>
-    <h3>עוזר AI לתכנון</h3>
-    <p class="muted">אפשר לשאול שאלות על מידות, חומרים ותכנון. כדי לקבל תשובות ממודל AI אמיתי יש להגדיר כתובת שרת מאובטחת.</p>
-    <label>כתובת שרת ה־AI (לא חובה)</label>
-    <input id="aiEndpoint" placeholder="https://השרת-שלך/ask">
-    <label>השאלה שלך</label>
-    <textarea id="aiQuestion" rows="3" placeholder="לדוגמה: איזה עובי לוח מתאים למדף באורך מטר?"></textarea>
-    <button class="full primary" onclick="askAI()">שאל את העוזר</button>
-    <div id="aiReply" class="muted"></div>
-    <div id="status"></div>
-  </aside>
+  <hr>
+  <h3>כלי תנועה</h3>
+  <div class="grid2">
+    <button onclick="setMode('translate')">הזזה</button>
+    <button onclick="setMode('rotate')">סיבוב</button>
+  </div>
+  <p class="muted">השתמש בידיות הצבעוניות כדי להזיז או לסובב חלק בשלושה צירים.</p>
+
+  <hr>
+  <h3>עוזר AI לתכנון</h3>
+  <p class="muted">אפשר לבקש מה-AI לשנות חלקים במודל ולענות על שאלות תכנון.</p>
+  <label>כתובת שרת ה-AI</label>
+  <input id="aiEndpoint" value="https://build-lab-ai.yair-tzion-t.workers.dev/ask">
+  <label>השאלה שלך</label>
+  <textarea id="aiQuestion" rows="3" placeholder="לדוגמה: הוסף קורה באורך 2 מטר וסובב אותה ב-45 מעלות"></textarea>
+  <button class="full primary" id="askButton" onclick="askAI()">שאל את העוזר</button>
+
+  <div id="snakePanel" hidden>
+    <div class="snake-heading">
+      <strong>🐍 נחש נוסטלגי</strong>
+      <span>ניקוד: <span id="snakeScore">0</span></span>
+    </div>
+    <canvas id="snakeCanvas" width="360" height="216" aria-label="משחק נחש"></canvas>
+    <div class="snake-controls">
+      <button class="empty" tabindex="-1"> </button>
+      <button onclick="snakeTurn('up')" aria-label="למעלה">▲</button>
+      <button class="empty" tabindex="-1"> </button>
+      <button onclick="snakeTurn('left')" aria-label="שמאלה">◀</button>
+      <button onclick="snakeTurn('down')" aria-label="למטה">▼</button>
+      <button onclick="snakeTurn('right')" aria-label="ימינה">▶</button>
+    </div>
+    <div class="snake-note">השתמש בחצים או במקשי WASD. המשחק ייעצר כשה-AI יסיים.</div>
+  </div>
+
+  <div id="aiReply" class="muted"></div>
+  <div id="status"></div>
+</aside>
 </main>
 
 <script type="module">
@@ -207,354 +178,341 @@ import {TransformControls} from 'three/addons/controls/TransformControls.js';
 const viewport=document.getElementById('viewport');
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x101722);
-
-const camera=new THREE.PerspectiveCamera(
-  50,viewport.clientWidth/viewport.clientHeight,0.01,2000
-);
+const camera=new THREE.PerspectiveCamera(50,viewport.clientWidth/viewport.clientHeight,.01,2000);
 camera.position.set(5,4,7);
-
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(viewport.clientWidth,viewport.clientHeight);
 renderer.shadowMap.enabled=true;
 viewport.appendChild(renderer.domElement);
-
 scene.add(new THREE.HemisphereLight(0xffffff,0x435064,2));
 const sun=new THREE.DirectionalLight(0xffffff,2);
-sun.position.set(5,10,6);
-sun.castShadow=true;
-scene.add(sun);
-
+sun.position.set(5,10,6);sun.castShadow=true;scene.add(sun);
 const grid=new THREE.GridHelper(20,40,0x60758c,0x293646);
 scene.add(grid);
-
-const ground=new THREE.Mesh(
-  new THREE.PlaneGeometry(200,200),
-  new THREE.MeshStandardMaterial({color:0x151c26,side:THREE.DoubleSide})
-);
-ground.rotation.x=-Math.PI/2;
-ground.position.y=-0.015;
-scene.add(ground);
-
-const orbit=new OrbitControls(camera,renderer.domElement);
-orbit.enableDamping=true;
-
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x151c26,side:THREE.DoubleSide}));
+ground.rotation.x=-Math.PI/2;ground.position.y=-.015;scene.add(ground);
+const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=true;
 const transform=new TransformControls(camera,renderer.domElement);
 scene.add(transform.getHelper());
-transform.addEventListener('dragging-changed',e=>{
-  orbit.enabled=!e.value;
-});
-transform.addEventListener('objectChange',()=>{
-  updateInputs();
-  updatePartsList();
-});
+transform.addEventListener('dragging-changed',e=>orbit.enabled=!e.value);
+transform.addEventListener('objectChange',()=>{updateInputs();updatePartsList()});
 transform.setMode('translate');
 
-let parts=[];
-let selected=null;
-let nextId=1;
-
+let parts=[],selected=null,nextId=1;
 const $=id=>document.getElementById(id);
-const rad=deg=>deg*Math.PI/180;
-const deg=val=>val*180/Math.PI;
+const rad=d=>d*Math.PI/180;
+const deg=r=>r*180/Math.PI;
 
 function materialFor(name){
-  const colors={
-    'עץ':0xb98753,
-    'מתכת':0x9da9b8,
-    'בטון':0x92949a,
-    'פלסטיק':0x55a7c9,
-    'אחר':0x7b8a9d
-  };
-  return new THREE.MeshStandardMaterial({
-    color:colors[name]??0xb98753,
-    roughness:0.72,
-    metalness:name==='מתכת'?0.65:0.05
-  });
+  const colors={'עץ':0xb98753,'מתכת':0x9da9b8,'בטון':0x92949a,'פלסטיק':0x55a7c9,'אחר':0x7b8a9d};
+  return new THREE.MeshStandardMaterial({color:colors[name]??0xb98753,roughness:.72,metalness:name==='מתכת'?.65:.05});
 }
-
 function makeGeometry(w,h,d,cutA=0,cutB=0){
-  // חתך משופע משוער לאורך הקורה.
-  // זוהי המחשה תלת־ממדית, לא חישוב נגרות או חיתוך מדויק.
-  if(!cutA&&!cutB) return new THREE.BoxGeometry(w,h,d);
-
-  const a=Math.min(w*0.45,h*Math.tan(rad(cutA)));
-  const b=Math.min(w*0.45,h*Math.tan(rad(cutB)));
-
+  if(!cutA&&!cutB)return new THREE.BoxGeometry(w,h,d);
+  const a=Math.min(w*.45,h*Math.tan(rad(cutA)));
+  const b=Math.min(w*.45,h*Math.tan(rad(cutB)));
   const shape=new THREE.Shape();
-  shape.moveTo(-w/2+a,-h/2);
-  shape.lineTo(w/2-b,-h/2);
-  shape.lineTo(w/2,h/2);
-  shape.lineTo(-w/2,h/2);
-  shape.closePath();
-
-  const geo=new THREE.ExtrudeGeometry(shape,{
-    depth:d,bevelEnabled:false,steps:1
-  });
-  geo.translate(0,0,-d/2);
-  geo.computeVertexNormals();
-  return geo;
+  shape.moveTo(-w/2+a,-h/2);shape.lineTo(w/2-b,-h/2);
+  shape.lineTo(w/2,h/2);shape.lineTo(-w/2,h/2);shape.closePath();
+  const geo=new THREE.ExtrudeGeometry(shape,{depth:d,bevelEnabled:false,steps:1});
+  geo.translate(0,0,-d/2);geo.computeVertexNormals();return geo;
 }
-
-function rebuildGeometry(part){
-  const old=part.geometry;
-  part.geometry=makeGeometry(
-    part.userData.w,
-    part.userData.h,
-    part.userData.d,
-    part.userData.cutA,
-    part.userData.cutB
-  );
+function rebuildGeometry(p){
+  const old=p.geometry;
+  p.geometry=makeGeometry(p.userData.w,p.userData.h,p.userData.d,p.userData.cutA,p.userData.cutB);
   old.dispose();
 }
-
 window.addPart=function(type){
   const configs={
-    beam:{w:2,h:0.12,d:0.12,material:'עץ',name:'קורת עץ'},
-    board:{w:1.2,h:0.04,d:0.6,material:'עץ',name:'לוח'},
-    post:{w:0.12,h:2,d:0.12,material:'עץ',name:'עמוד'},
-    metal:{w:2,h:0.06,d:0.06,material:'מתכת',name:'פרופיל מתכת'},
-    custom:{w:1,h:0.1,d:0.1,material:'עץ',name:'חלק מותאם'}
+    beam:{w:2,h:.12,d:.12,material:'עץ',name:'קורת עץ'},
+    board:{w:1.2,h:.04,d:.6,material:'עץ',name:'לוח'},
+    post:{w:.12,h:2,d:.12,material:'עץ',name:'עמוד'},
+    metal:{w:2,h:.06,d:.06,material:'מתכת',name:'פרופיל מתכת'},
+    custom:{w:1,h:.1,d:.1,material:'עץ',name:'חלק מותאם'}
   };
   const c=configs[type]||configs.custom;
-  const mesh=new THREE.Mesh(
-    makeGeometry(c.w,c.h,c.d),
-    materialFor(c.material)
-  );
-  mesh.name=c.name+' '+nextId;
-  mesh.position.set(0,c.h/2,0);
-  mesh.castShadow=true;
-  mesh.receiveShadow=true;
-  mesh.userData={
-    id:nextId++,name:mesh.name,material:c.material,
-    w:c.w,h:c.h,d:c.d,cutA:0,cutB:0
-  };
-  scene.add(mesh);
-  parts.push(mesh);
-  selectPart(mesh);
-  updatePartsList();
+  const mesh=new THREE.Mesh(makeGeometry(c.w,c.h,c.d),materialFor(c.material));
+  mesh.name=c.name+' '+nextId;mesh.position.set(0,c.h/2,0);
+  mesh.castShadow=true;mesh.receiveShadow=true;
+  mesh.userData={id:nextId++,name:mesh.name,material:c.material,w:c.w,h:c.h,d:c.d,cutA:0,cutB:0};
+  scene.add(mesh);parts.push(mesh);selectPart(mesh);updatePartsList();return mesh;
 };
-
 function selectPart(mesh){
-  selected=mesh;
-  transform.attach(mesh);
-  $('emptyMessage').hidden=!!mesh;
-  $('properties').hidden=!mesh;
-  updateInputs();
-  updatePartsList();
+  selected=mesh;transform.attach(mesh);
+  $('emptyMessage').hidden=!!mesh;$('properties').hidden=!mesh;
+  updateInputs();updatePartsList();
 }
-
 renderer.domElement.addEventListener('pointerdown',e=>{
-  if(transform.dragging) return;
-  const rect=renderer.domElement.getBoundingClientRect();
-  const mouse=new THREE.Vector2(
-    ((e.clientX-rect.left)/rect.width)*2-1,
-    -((e.clientY-rect.top)/rect.height)*2+1
-  );
-  const ray=new THREE.Raycaster();
-  ray.setFromCamera(mouse,camera);
+  if(transform.dragging)return;
+  const r=renderer.domElement.getBoundingClientRect();
+  const mouse=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+  const ray=new THREE.Raycaster();ray.setFromCamera(mouse,camera);
   const hits=ray.intersectObjects(parts,false);
-  if(hits.length) selectPart(hits[0].object);
+  if(hits.length)selectPart(hits[0].object);
 });
-
 function updateInputs(){
   if(!selected)return;
   const p=selected;
-  $('partName').value=p.userData.name;
-  $('material').value=p.userData.material;
-  $('dimX').value=p.userData.w;
-  $('dimY').value=p.userData.h;
-  $('dimZ').value=p.userData.d;
-  $('posX').value=p.position.x.toFixed(3);
-  $('posY').value=p.position.y.toFixed(3);
-  $('posZ').value=p.position.z.toFixed(3);
-  $('rotX').value=deg(p.rotation.x).toFixed(1);
-  $('rotY').value=deg(p.rotation.y).toFixed(1);
-  $('rotZ').value=deg(p.rotation.z).toFixed(1);
-  $('cutA').value=String(p.userData.cutA);
-  $('cutB').value=String(p.userData.cutB);
+  $('partName').value=p.userData.name;$('material').value=p.userData.material;
+  $('dimX').value=p.userData.w;$('dimY').value=p.userData.h;$('dimZ').value=p.userData.d;
+  $('posX').value=p.position.x.toFixed(3);$('posY').value=p.position.y.toFixed(3);$('posZ').value=p.position.z.toFixed(3);
+  $('rotX').value=deg(p.rotation.x).toFixed(1);$('rotY').value=deg(p.rotation.y).toFixed(1);$('rotZ').value=deg(p.rotation.z).toFixed(1);
+  $('cutA').value=String(p.userData.cutA);$('cutB').value=String(p.userData.cutB);
 }
-
 window.applyProperties=function(){
   if(!selected)return;
-  const p=selected;
-  const positive=id=>Math.max(0.01,Number($(id).value)||0.01);
-
-  p.userData.name=$('partName').value||'חלק';
-  p.name=p.userData.name;
+  const p=selected,positive=id=>Math.max(.01,Number($(id).value)||.01);
+  p.userData.name=$('partName').value||'חלק';p.name=p.userData.name;
   p.userData.material=$('material').value;
-  p.userData.w=positive('dimX');
-  p.userData.h=positive('dimY');
-  p.userData.d=positive('dimZ');
-  p.userData.cutA=Number($('cutA').value)||0;
-  p.userData.cutB=Number($('cutB').value)||0;
-
-  p.position.set(
-    Number($('posX').value)||0,
-    Number($('posY').value)||0,
-    Number($('posZ').value)||0
-  );
-  p.rotation.set(
-    rad(Number($('rotX').value)||0),
-    rad(Number($('rotY').value)||0),
-    rad(Number($('rotZ').value)||0)
-  );
-
-  p.material=materialFor(p.userData.material);
-  rebuildGeometry(p);
-  updatePartsList();
-  setStatus('השינויים הוחלו.');
+  p.userData.w=positive('dimX');p.userData.h=positive('dimY');p.userData.d=positive('dimZ');
+  p.userData.cutA=Number($('cutA').value)||0;p.userData.cutB=Number($('cutB').value)||0;
+  p.position.set(Number($('posX').value)||0,Number($('posY').value)||0,Number($('posZ').value)||0);
+  p.rotation.set(rad(Number($('rotX').value)||0),rad(Number($('rotY').value)||0),rad(Number($('rotZ').value)||0));
+  p.material=materialFor(p.userData.material);rebuildGeometry(p);updatePartsList();setStatus('השינויים הוחלו.');
 };
-
-window.setMode=function(mode){
-  transform.setMode(mode);
-};
-
+window.setMode=mode=>transform.setMode(mode);
 window.duplicatePart=function(){
   if(!selected)return;
-  const p=selected.clone();
-  p.material=selected.material.clone();
-  p.position.x+=0.3;
-  p.position.z+=0.3;
-  p.userData={...selected.userData,id:nextId++,
-    name:selected.userData.name+' - עותק'};
-  p.name=p.userData.name;
-  scene.add(p);
-  parts.push(p);
-  selectPart(p);
+  const p=selected.clone();p.material=selected.material.clone();
+  p.position.x+=.3;p.position.z+=.3;
+  p.userData={...selected.userData,id:nextId++,name:selected.userData.name+' - עותק'};
+  p.name=p.userData.name;scene.add(p);parts.push(p);selectPart(p);
 };
-
 window.deletePart=function(){
   if(!selected)return;
-  transform.detach();
-  scene.remove(selected);
-  selected.geometry.dispose();
-  selected.material.dispose();
-  parts=parts.filter(p=>p!==selected);
-  selected=null;
-  $('properties').hidden=true;
-  $('emptyMessage').hidden=false;
-  updatePartsList();
+  transform.detach();scene.remove(selected);selected.geometry.dispose();
+  if(Array.isArray(selected.material))selected.material.forEach(m=>m.dispose());else selected.material.dispose();
+  parts=parts.filter(p=>p!==selected);selected=null;
+  $('properties').hidden=true;$('emptyMessage').hidden=false;updatePartsList();
 };
-
 function updatePartsList(){
-  const root=$('partsList');
-  root.innerHTML='';
+  const root=$('partsList');root.innerHTML='';
   parts.forEach(p=>{
     const el=document.createElement('div');
     el.className='item'+(p===selected?' selected':'');
-    el.textContent=p.userData.name;
-    el.onclick=()=>selectPart(p);
-    root.appendChild(el);
+    el.textContent=p.userData.name;el.onclick=()=>selectPart(p);root.appendChild(el);
   });
 }
-
 window.focusSelected=function(){
   if(!selected)return;
-  const target=selected.position.clone();
-  const offset=camera.position.clone().sub(orbit.target);
-  orbit.target.copy(target);
-  camera.position.copy(target).add(offset);
-  orbit.update();
+  const target=selected.position.clone(),offset=camera.position.clone().sub(orbit.target);
+  orbit.target.copy(target);camera.position.copy(target).add(offset);orbit.update();
 };
-
-window.resetCamera=function(){
-  camera.position.set(5,4,7);
-  orbit.target.set(0,0,0);
-  orbit.update();
-};
-
+window.resetCamera=function(){camera.position.set(5,4,7);orbit.target.set(0,0,0);orbit.update()};
 window.exportCSV=function(){
-  const rows=[
-    ['שם','חומר','אורך X','גובה Y','עומק Z',
-     'מיקום X','מיקום Y','מיקום Z',
-     'סיבוב X','סיבוב Y','סיבוב Z','חיתוך ראשון','חיתוך שני']
-  ];
-  parts.forEach(p=>rows.push([
-    p.userData.name,p.userData.material,
-    p.userData.w,p.userData.h,p.userData.d,
-    p.position.x,p.position.y,p.position.z,
-    deg(p.rotation.x),deg(p.rotation.y),deg(p.rotation.z),
-    p.userData.cutA,p.userData.cutB
-  ]));
-  const csv='\uFEFF'+rows.map(r=>r.map(v=>
-    '"'+String(v).replaceAll('"','""')+'"'
-  ).join(',')).join('\r\n');
-  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download='BUILD-LAB-parts.csv';a.click();
-  URL.revokeObjectURL(url);
+  const rows=[['מזהה','שם','חומר','אורך X','גובה Y','עומק Z','מיקום X','מיקום Y','מיקום Z','סיבוב X','סיבוב Y','סיבוב Z','חיתוך ראשון','חיתוך שני']];
+  parts.forEach(p=>rows.push([p.userData.id,p.userData.name,p.userData.material,p.userData.w,p.userData.h,p.userData.d,p.position.x,p.position.y,p.position.z,deg(p.rotation.x),deg(p.rotation.y),deg(p.rotation.z),p.userData.cutA,p.userData.cutB]));
+  const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='BUILD-LAB-parts.csv';a.click();URL.revokeObjectURL(url);
 };
+function setStatus(msg){$('status').textContent=msg}
 
-function setStatus(msg){
-  $('status').textContent=msg;
+/* הפעלת פעולות שה-AI מחזיר */
+function findPart(id){
+  return parts.find(p=>String(p.userData.id)===String(id)||p.userData.name===String(id));
+}
+function cmToM(value){return Number(value)/100}
+function executeAIAction(a){
+  if(!a||!a.type)return 'פעולה לא תקינה';
+  if(a.type==='add_part'){
+    const kind=['beam','board','post','metal','custom'].includes(a.kind)?a.kind:'custom';
+    const p=window.addPart(kind);
+    if(a.name){p.userData.name=String(a.name).slice(0,80);p.name=p.userData.name}
+    if(a.length!=null)p.userData.w=Math.max(.01,cmToM(a.length));
+    if(a.height!=null)p.userData.h=Math.max(.01,cmToM(a.height));
+    if(a.width!=null)p.userData.d=Math.max(.01,cmToM(a.width));
+    if(a.color&&/^#[0-9a-f]{6}$/i.test(a.color))p.material.color.set(a.color);
+    rebuildGeometry(p);updateInputs();updatePartsList();
+    return 'נוסף: '+p.userData.name;
+  }
+  if(a.type==='set_part'){
+    const p=findPart(a.id);
+    if(!p)return 'לא נמצא חלק: '+a.id;
+    const pos=a.position||{};
+    ['x','y','z'].forEach(k=>{if(Number.isFinite(Number(pos[k])))p.position[k]=Number(pos[k])});
+    const rot=a.rotation||{};
+    ['x','y','z'].forEach(k=>{if(Number.isFinite(Number(rot[k])))p.rotation[k]=rad(Number(rot[k]))});
+    const d=a.dimensions||{};
+    if(d.length!=null)p.userData.w=Math.max(.01,cmToM(d.length));
+    if(d.height!=null)p.userData.h=Math.max(.01,cmToM(d.height));
+    if(d.width!=null)p.userData.d=Math.max(.01,cmToM(d.width));
+    if(a.color&&/^#[0-9a-f]{6}$/i.test(a.color))p.material.color.set(a.color);
+    rebuildGeometry(p);selectPart(p);return 'עודכן: '+p.userData.name;
+  }
+  if(a.type==='delete_part'){
+    const p=findPart(a.id);
+    if(!p)return 'לא נמצא חלק למחיקה: '+a.id;
+    if(selected===p){selected=p;window.deletePart()}
+    else{
+      scene.remove(p);p.geometry.dispose();
+      if(Array.isArray(p.material))p.material.forEach(m=>m.dispose());else p.material.dispose();
+      parts=parts.filter(item=>item!==p);
+    }
+    updatePartsList();return 'נמחק: '+p.userData.name;
+  }
+  if(a.type==='set_grid'){
+    grid.visible=!!a.visible;$('gridToggle').checked=grid.visible;return 'תצוגת הרשת עודכנה';
+  }
+  if(a.type==='reset_camera'){window.resetCamera();return 'המצלמה אופסה'}
+  if(a.type==='set_ui'){
+    const visible=!!a.visible;
+    if(a.panel==='catalog')$('catalogPanel').hidden=!visible;
+    if(a.panel==='parts')$('partsList').hidden=!visible;
+    if(a.panel==='properties'){$('properties').hidden=!visible;$('emptyMessage').hidden=visible||!!selected}
+    return 'תצוגת הממשק עודכנה';
+  }
+  if(a.type==='set_theme'){
+    if(a.theme==='dark'){document.body.style.background='#10141c';scene.background.set(0x101722)}
+    else if(a.theme==='light'){document.body.style.background='#e9eef4';scene.background.set(0xe3eaf1)}
+    return 'ערכת הצבעים עודכנה';
+  }
+  return 'הפעולה אינה נתמכת באתר';
+}
+function currentProject(){
+  return parts.map(p=>({
+    id:p.userData.id,name:p.userData.name,kind:'part',material:p.userData.material,
+    dimensions:{length:p.userData.w*100,width:p.userData.d*100,height:p.userData.h*100},
+    position:{x:p.position.x,y:p.position.y,z:p.position.z},
+    rotation:{x:deg(p.rotation.x),y:deg(p.rotation.y),z:deg(p.rotation.z)},
+    cuts:[p.userData.cutA,p.userData.cutB]
+  }));
 }
 
+/* משחק נחש: זמין רק כל עוד בקשת ה-AI ממתינה */
+const snakeCanvas=$('snakeCanvas'),ctx=snakeCanvas.getContext('2d');
+const snakePanel=$('snakePanel');
+const CELL=12,COLS=30,ROWS=18;
+let snake=[],food=null,direction={x:1,y:0},nextDirection={x:1,y:0};
+let snakeTimer=null,snakeActive=false,snakeOver=false,snakeScore=0;
+
+function randomFood(){
+  let f;
+  do{f={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*ROWS)}}
+  while(snake.some(s=>s.x===f.x&&s.y===f.y));
+  return f;
+}
+function drawSnake(){
+  ctx.fillStyle='#07190c';ctx.fillRect(0,0,snakeCanvas.width,snakeCanvas.height);
+  ctx.strokeStyle='#17351d';ctx.lineWidth=.5;
+  for(let x=0;x<=COLS;x++){ctx.beginPath();ctx.moveTo(x*CELL,0);ctx.lineTo(x*CELL,snakeCanvas.height);ctx.stroke()}
+  for(let y=0;y<=ROWS;y++){ctx.beginPath();ctx.moveTo(0,y*CELL);ctx.lineTo(snakeCanvas.width,y*CELL);ctx.stroke()}
+  if(food){ctx.fillStyle='#ff6b55';ctx.fillRect(food.x*CELL+2,food.y*CELL+2,CELL-4,CELL-4)}
+  snake.forEach((s,i)=>{ctx.fillStyle=i===0?'#e1ffb6':'#91e86c';ctx.fillRect(s.x*CELL+1,s.y*CELL+1,CELL-2,CELL-2)});
+  $('snakeScore').textContent=snakeScore;
+  if(snakeOver){
+    ctx.fillStyle='rgba(0,0,0,.75)';ctx.fillRect(15,75,330,65);
+    ctx.fillStyle='#e1ffb6';ctx.font='bold 17px Arial';ctx.textAlign='center';
+    ctx.fillText('המשחק נעצר! לחצו על חץ כדי לנסות שוב',180,103);
+    ctx.font='13px Arial';ctx.fillText('ניקוד: '+snakeScore,180,125);
+  }
+}
+function resetSnakeRound(){
+  snake=[{x:10,y:9},{x:9,y:9},{x:8,y:9}];
+  direction={x:1,y:0};nextDirection={x:1,y:0};
+  snakeScore=0;snakeOver=false;food=randomFood();drawSnake();
+}
+function startSnake(){
+  stopSnake();
+  snakeActive=true;snakePanel.hidden=false;
+  resetSnakeRound();
+  snakeTimer=setInterval(tickSnake,115);
+}
+function stopSnake(){
+  snakeActive=false;
+  if(snakeTimer){clearInterval(snakeTimer);snakeTimer=null}
+  snakePanel.hidden=true;snakeOver=false;
+}
+function tickSnake(){
+  if(!snakeActive||snakeOver)return;
+  direction={...nextDirection};
+  const head={x:snake[0].x+direction.x,y:snake[0].y+direction.y};
+  const eating=head.x===food.x&&head.y===food.y;
+  const body=eating?snake:snake.slice(0,-1);
+  if(head.x<0||head.x>=COLS||head.y<0||head.y>=ROWS||body.some(s=>s.x===head.x&&s.y===head.y)){
+    snakeOver=true;drawSnake();return;
+  }
+  snake.unshift(head);
+  if(eating){snakeScore+=10;food=randomFood()}else snake.pop();
+  drawSnake();
+}
+window.snakeTurn=function(dir){
+  if(!snakeActive)return;
+  if(snakeOver){resetSnakeRound();return}
+  const dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
+  const d=dirs[dir];if(!d)return;
+  if(d.x===-direction.x&&d.y===-direction.y&&snake.length>1)return;
+  nextDirection=d;
+};
+window.addEventListener('keydown',e=>{
+  if(!snakeActive||snakePanel.hidden)return;
+  const map={ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down',ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'};
+  const dir=map[e.key];if(!dir)return;
+  if(e.key.startsWith('Arrow'))e.preventDefault();
+  window.snakeTurn(dir);
+});
+
+let aiHistory=[];
 window.askAI=async function(){
   const question=$('aiQuestion').value.trim();
   const endpoint=$('aiEndpoint').value.trim();
-  if(!question){
-    $('aiReply').textContent='כתוב שאלה תחילה.';
-    return;
-  }
-
-  if(!endpoint){
-    $('aiReply').textContent=
-      'כדי לקבל תשובה אמיתית מבינה מלאכותית, צריך לחבר שרת AI מאובטח. '+
-      'אין להכניס מפתח API סודי לקוד האתר הציבורי.\n\n'+
-      'השאלה שלך: '+question+
-      '\n\nאפשר לחבר את האתר לשרת שיחזיר המלצות על חומרים, מידות ותכנון.';
-    return;
-  }
-
-  $('aiReply').textContent='שולח את השאלה...';
-
+  if(!question){$('aiReply').textContent='כתוב שאלה תחילה.';return}
+  if(!endpoint){$('aiReply').textContent='חסרה כתובת שרת AI.';return}
+  const button=$('askButton');
+  button.disabled=true;
+  $('aiReply').textContent='';
+  setStatus('ה-AI חושב — אפשר לשחק בנחש בינתיים.');
+  startSnake();
+  aiHistory.push({role:'user',content:question});
+  $('aiQuestion').value='';
   try{
     const response=await fetch(endpoint,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        question,
-        project:parts.map(p=>({
-          name:p.userData.name,
-          material:p.userData.material,
-          dimensions:{
-            x:p.userData.w,y:p.userData.h,z:p.userData.d
-          },
-          position:p.position.toArray(),
-          rotation:[deg(p.rotation.x),deg(p.rotation.y),deg(p.rotation.z)],
-          cuts:[p.userData.cutA,p.userData.cutB]
-        }))
-      })
+      body:JSON.stringify({question,messages:aiHistory.slice(-16),project:currentProject()})
     });
-    if(!response.ok)throw new Error('השרת החזיר שגיאה '+response.status);
+    if(!response.ok)throw new Error('שגיאת שרת '+response.status);
     const data=await response.json();
-    $('aiReply').textContent=data.answer||data.message||
-      JSON.stringify(data,null,2);
+    if(data.error)throw new Error(data.error);
+
+    // עוצרים ומסתירים את המשחק מיד כשהתשובה מתקבלת.
+    stopSnake();
+
+    const answer=String(data.answer||data.message||'לא התקבלה תשובה.');
+    aiHistory.push({role:'assistant',content:answer});
+    const results=[];
+    if(Array.isArray(data.actions)){
+      for(const action of data.actions){
+        try{results.push(executeAIAction(action))}
+        catch(e){results.push('לא הצלחתי לבצע פעולה: '+String(e.message||e))}
+      }
+    }
+    $('aiReply').textContent=answer+(results.length?'\n\nפעולות שבוצעו:\n• '+results.join('\n• '):'');
+    setStatus(results.length?'התשובה התקבלה והפעולות נשלחו לביצוע.':'התשובה התקבלה.');
   }catch(error){
-    $('aiReply').textContent=
-      'לא הצלחתי להתחבר לשרת ה-AI. בדוק את כתובת השרת ואת החיבור שלו.';
+    stopSnake();
+    $('aiReply').textContent='לא הצלחתי לקבל תשובה: '+String(error.message||error);
+    setStatus('הבקשה הסתיימה בשגיאה.');
+  }finally{
+    button.disabled=false;
   }
 };
 
-function animate(){
-  requestAnimationFrame(animate);
-  orbit.update();
-  renderer.render(scene,camera);
-}
-animate();
-
-window.addEventListener('resize',()=>{
-  const w=viewport.clientWidth;
-  const h=viewport.clientHeight;
-  camera.aspect=w/h;
-  camera.updateProjectionMatrix();
-  renderer.setSize(w,h);
+$('aiQuestion').addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();window.askAI()}
 });
 
-// חלק התחלתי לדוגמה
-addPart('beam');
+function animate(){
+  requestAnimationFrame(animate);orbit.update();renderer.render(scene,camera);
+}
+animate();
+window.addEventListener('resize',()=>{
+  const w=viewport.clientWidth,h=viewport.clientHeight;
+  if(!w||!h)return;
+  camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);
+});
+window.addPart('beam');
 </script>
 </body>
 </html>
