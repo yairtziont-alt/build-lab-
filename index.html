@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUILD LAB | סטודיו לתכנון ובנייה</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#10151d;
+  color:#f4f6fa;
+}
+header {
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  border-bottom:1px solid #293342;
+  background:#151c26;
+}
+.logo { font-size:25px; font-weight:bold; letter-spacing:1px; }
+.logo span { color:#70d5a0; }
+header small { color:#9ba8b8; }
+main { max-width:1150px; margin:65px auto; padding:0 24px; }
+.intro { text-align:center; margin-bottom:48px; }
+.intro h1 { font-size:42px; margin-bottom:14px; }
+.intro h1 span { color:#70d5a0; }
+.intro p { color:#aab5c3; font-size:18px; line-height:1.7; }
+.cards {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:24px;
+}
+.card {
+  background:#1a2431;
+  border:1px solid #344253;
+  border-radius:18px;
+  padding:32px;
+  min-height:290px;
+  transition:.2s;
+}
+.card:hover { border-color:#70d5a0; transform:translateY(-3px); }
+.icon { font-size:42px; margin-bottom:20px; }
+.card h2 { font-size:25px; margin:0 0 12px; }
+.card p { color:#aab5c3; line-height:1.8; min-height:55px; }
+button {
+  border:0;
+  border-radius:9px;
+  padding:13px 22px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  background:#70d5a0;
+  color:#102017;
+}
+button:hover { background:#91e7b8; }
+.secondary { background:#293849; color:white; }
+.secondary:hover { background:#3a4d61; }
+#workspace {
+  display:none;
+  margin-top:35px;
+  background:#1a2431;
+  border:1px solid #344253;
+  border-radius:16px;
+  padding:28px;
+}
+#workspace h2 { margin-top:0; }
+#workspace p { color:#b5c0ce; line-height:1.8; }
+#workspace input {
+  width:100%;
+  padding:14px;
+  margin:12px 0;
+  border:1px solid #46576b;
+  background:#10151d;
+  color:white;
+  border-radius:8px;
+  font-size:16px;
+}
+footer {
+  text-align:center;
+  color:#738194;
+  padding:35px;
+  border-top:1px solid #293342;
+  margin-top:80px;
+}
+@media(max-width:700px) {
+  .cards { grid-template-columns:1fr; }
+  .intro h1 { font-size:32px; }
+  main { margin-top:40px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">BUILD <span>LAB</span></div>
+  <small>סטודיו לתכנון ובנייה</small>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>מרעיון למציאות<span>.</span></h1>
+    <p>
+      סביבת עבודה חכמה לתכנון, עיצוב ובניית מוצרים.<br>
+      תכנן בעצמך או תן לבינה המלאכותית לעזור לך.
+    </p>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <div class="icon">📐</div>
+      <h2>תכנון עצמאי</h2>
+      <p>
+        בנה את המוצר שלך בעצמך. הוסף חלקים,
+        בחר חומרים, הגדר מידות וצפה בתוצאה בתלת־ממד.
+      </p>
+      <button onclick="openWorkspace('independent')">
+        כניסה לסביבת התכנון
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="icon">🤖</div>
+      <h2>תכנון בעזרת AI</h2>
+      <p>
+        ספר מה אתה רוצה לבנות. העוזר החכם יעזור
+        לך לתכנן, לבחור חומרים ולהכין תוכנית עבודה.
+      </p>
+      <button onclick="openWorkspace('ai')" class="secondary">
+        התחל לתכנן עם הבוט
+      </button>
+    </div>
+  </section>
+
+  <section id="workspace">
+    <button class="secondary" onclick="closeWorkspace()">חזרה למסך הראשי</button>
+    <h2 id="workspaceTitle"></h2>
+    <p id="workspaceDescription"></p>
+    <div id="workspaceContent"></div>
+  </section>
+</main>
+
+<footer>
+  BUILD LAB © 2026 | מתכננים. יוצרים. בונים.
+</footer>
+
+<script>
+function openWorkspace(mode) {
+  const area = document.getElementById('workspace');
+  const title = document.getElementById('workspaceTitle');
+  const description = document.getElementById('workspaceDescription');
+  const content = document.getElementById('workspaceContent');
+
+  area.style.display = 'block';
+
+  if(mode === 'independent') {
+    title.textContent = 'סביבת תכנון עצמאית';
+    description.textContent =
+      'כאן תוכל לבנות ולערוך את המוצר שלך. בקרוב נוסיף סביבת תכנון תלת־ממדית וכלי מדידה.';
+    content.innerHTML =
+      '<p>בחר את סוג הפרויקט הראשון שלך:</p>' +
+      '<button onclick="chooseProject(\'שולחן עץ וברזל\')">שולחן עץ וברזל</button> ' +
+      '<button class="secondary" onclick="chooseProject(\'מדף\')">מדף</button> ' +
+      '<button class="secondary" onclick="chooseProject(\'פרגולה\')">פרגולה</button>';
+  } else {
+    title.textContent = 'מתכנן הבנייה החכם';
+    description.textContent =
+      'תאר את הרעיון שלך ונוכל להתחיל להפוך אותו לתוכנית בנייה.';
+    content.innerHTML =
+      '<input id="idea" placeholder="מה תרצה לבנות? למשל שולחן עץ וברזל...">' +
+      '<button onclick="submitIdea()">שלח רעיון</button>' +
+      '<p id="response"></p>';
+  }
+
+  area.scrollIntoView({behavior:'smooth'});
+}
+
+function chooseProject(name) {
+  document.getElementById('workspaceDescription').textContent =
+    'בחרת פרויקט: ' + name + '. סביבת העריכה התלת־ממדית תיבנה בשלב הבא.';
+}
+
+function submitIdea() {
+  const idea = document.getElementById('idea').value.trim();
+  if(!idea) {
+    document.getElementById('response').textContent = 'נא לכתוב מה תרצה לבנות.';
+    return;
+  }
+  document.getElementById('response').textContent =
+    'הרעיון נשמר במסך. חיבור הבינה המלאכותית יתווסף בשלב הבא.';
+}
+
+function closeWorkspace() {
+  document.getElementById('workspace').style.display = 'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
