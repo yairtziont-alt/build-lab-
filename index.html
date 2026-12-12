@@ -278,8 +278,7 @@ controls.enableDamping=true;controls.dampingFactor=.07;controls.target.set(0,.6,
 controls.maxPolarAngle=Math.PI*.49;controls.minDistance=1;controls.maxDistance=80;
 
 const transform=new TransformControls(camera,renderer.domElement);
-scene.add(transform.getHelper());
-transform.setMode('translate');
+scene.add(transform);
 transform.setSpace('world');
 transform.setTranslationSnap(.1);
 transform.setRotationSnap(THREE.MathUtils.degToRad(15));
