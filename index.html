@@ -6,86 +6,196 @@
 <title>BUILD LAB — סדנת בנייה</title>
 <style>
   :root{
-    --cream:#f7f1e3; --cream2:#efe6d2; --wood:#8b5e3c; --wood-dark:#5c3d24;
-    --olive:#6b7a3a; --olive-dark:#4d5a28; --ink:#2e2418; --danger:#a33a2a;
+    --cream:#f7f1e3;
+    --cream-2:#efe6d2;
+    --panel:#fffdf7;
+    --wood:#8b5e3c;
+    --wood-dark:#5c3d24;
+    --olive:#6b7a3a;
+    --olive-dark:#4d5a28;
+    --ink:#2e2418;
+    --muted:#7a6a55;
+    --line:#e2d6bd;
+    --danger:#a33a2a;
     --shadow:0 4px 14px rgba(60,40,20,.15);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;overflow-x:hidden}
-  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;
-    background:linear-gradient(180deg,var(--cream) 0%,var(--cream2) 100%);
-    color:var(--ink);min-height:100vh}
-  header{background:linear-gradient(135deg,var(--wood-dark),var(--wood));
-    color:var(--cream);padding:14px 16px;text-align:center;
-    box-shadow:var(--shadow);position:sticky;top:0;z-index:20}
-  header h1{margin:0;font-size:clamp(20px,5vw,30px);letter-spacing:2px}
-  header p{margin:4px 0 0;font-size:clamp(12px,3vw,14px);opacity:.9}
-
-  .layout{display:grid;gap:14px;padding:14px;grid-template-columns:1fr;
-    max-width:1400px;margin:0 auto}
-  @media(min-width:900px){
-    .layout{grid-template-columns:230px 1fr 340px;align-items:start}
+  body{
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+    background:linear-gradient(180deg,var(--cream) 0%,var(--cream-2) 100%);
+    color:var(--ink);min-height:100vh;
   }
-  .panel{background:#fffdf7;border:1px solid #e2d6bd;border-radius:14px;
-    padding:12px;box-shadow:var(--shadow)}
-  .panel h2{margin:0 0 10px;font-size:16px;color:var(--wood-dark);
-    border-bottom:2px solid var(--olive);padding-bottom:6px}
 
+  /* כותרת BUILD LAB כמו בתמונה */
+  header{
+    background:linear-gradient(135deg,var(--wood-dark),var(--wood));
+    color:var(--cream);
+    padding:16px 16px 14px;
+    text-align:center;
+    box-shadow:var(--shadow);
+    position:sticky;top:0;z-index:20;
+  }
+  header h1{
+    margin:0;
+    font-size:clamp(22px,6vw,34px);
+    letter-spacing:3px;
+    font-weight:800;
+  }
+  header p{
+    margin:6px 0 0;
+    font-size:clamp(12px,3vw,14px);
+    opacity:.92;
+  }
+
+  /* פריסה: 3 עמודות בדסקטופ, עמודה אחת בטלפון */
+  .layout{
+    display:grid;gap:14px;padding:14px;
+    grid-template-columns:1fr;
+    max-width:1400px;margin:0 auto;
+  }
+  @media(min-width:900px){
+    .layout{grid-template-columns:240px 1fr 360px;align-items:start}
+  }
+
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:12px;
+    box-shadow:var(--shadow);
+  }
+  .panel h2{
+    margin:0 0 10px;
+    font-size:16px;
+    color:var(--wood-dark);
+    border-bottom:2px solid var(--olive);
+    padding-bottom:6px;
+  }
+
+  /* קטלוג חומרים */
   .mat-list{display:flex;flex-direction:column;gap:8px}
-  .mat-btn{display:flex;align-items:center;gap:10px;cursor:pointer;
-    border:2px solid transparent;border-radius:10px;padding:8px 10px;
-    background:var(--cream);font-size:15px;text-align:right;width:100%;
-    transition:.15s;color:var(--ink)}
+  .mat-btn{
+    display:flex;align-items:center;gap:10px;
+    cursor:pointer;border:2px solid transparent;
+    border-radius:10px;padding:8px 10px;
+    background:var(--cream);font-size:15px;
+    text-align:right;width:100%;
+    transition:.15s;color:var(--ink);
+  }
   .mat-btn:hover{border-color:var(--wood)}
-  .mat-btn.active{border-color:var(--olive);background:#eef1df;font-weight:700}
-  .swatch{width:22px;height:22px;border-radius:6px;border:1px solid #0002;flex:0 0 auto}
+  .mat-btn.active{
+    border-color:var(--olive);
+    background:#eef1df;
+    font-weight:700;
+  }
+  .swatch{
+    width:22px;height:22px;border-radius:6px;
+    border:1px solid #0002;flex:0 0 auto;
+  }
 
+  /* אזור המודל */
   .stage{position:relative;width:100%}
-  canvas{display:block;width:100%;height:min(62vh,520px);
+  canvas{
+    display:block;width:100%;
+    height:min(62vh,520px);
     background:radial-gradient(circle at 50% 40%,#fffaf0,#e9dcc3);
-    border-radius:12px;border:1px solid #d8c9ad;touch-action:none;cursor:grab}
+    border-radius:12px;
+    border:1px solid #d8c9ad;
+    touch-action:none;cursor:grab;
+  }
   canvas:active{cursor:grabbing}
-  .hint{position:absolute;bottom:8px;right:10px;font-size:11px;color:#6b5a45;
-    background:#fffaf0cc;padding:3px 8px;border-radius:8px;pointer-events:none}
+  .hint{
+    position:absolute;bottom:8px;right:10px;
+    font-size:11px;color:#6b5a45;
+    background:#fffaf0cc;padding:3px 8px;
+    border-radius:8px;pointer-events:none;
+  }
 
+  /* כפתורי מידות */
   .dims{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .dim-btn{flex:1 1 30%;min-width:88px;cursor:pointer;padding:8px 6px;
-    border-radius:10px;border:2px solid var(--wood);background:#fffdf7;
-    color:var(--wood-dark);font-size:13px;font-weight:600;transition:.15s}
+  .dim-btn{
+    flex:1 1 30%;min-width:88px;cursor:pointer;
+    padding:8px 6px;border-radius:10px;
+    border:2px solid var(--wood);
+    background:var(--panel);
+    color:var(--wood-dark);
+    font-size:13px;font-weight:600;
+    transition:.15s;
+  }
   .dim-btn:hover{background:var(--cream)}
-  .dim-btn.active{background:var(--olive);border-color:var(--olive-dark);color:#fff}
+  .dim-btn.active{
+    background:var(--olive);
+    border-color:var(--olive-dark);
+    color:#fff;
+  }
 
+  /* צ'אט */
   .chat-box{display:flex;flex-direction:column;height:min(70vh,560px)}
-  .messages{flex:1;overflow-y:auto;padding:6px;display:flex;flex-direction:column;
-    gap:8px;background:var(--cream);border-radius:10px;border:1px solid #e2d6bd}
-  .msg{padding:8px 10px;border-radius:12px;font-size:14px;line-height:1.45;
-    max-width:92%;word-wrap:break-word;white-space:pre-wrap}
+  .messages{
+    flex:1;overflow-y:auto;padding:6px;
+    display:flex;flex-direction:column;gap:8px;
+    background:var(--cream);
+    border-radius:10px;border:1px solid var(--line);
+  }
+  .msg{
+    padding:8px 10px;border-radius:12px;
+    font-size:14px;line-height:1.45;
+    max-width:92%;word-wrap:break-word;
+    white-space:pre-wrap;
+  }
   .msg.user{background:var(--olive);color:#fff;align-self:flex-start}
-  .msg.bot{background:#fff;border:1px solid #e2d6bd;align-self:flex-end}
-  .msg.plan{background:#fff7e0;border:2px dashed var(--wood);align-self:flex-end;width:100%}
+  .msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-end}
+  .msg.plan{
+    background:#fff7e0;
+    border:2px dashed var(--wood);
+    align-self:flex-end;width:100%;
+  }
   .msg img{max-width:100%;border-radius:8px;display:block;margin-top:6px}
   .plan-actions{display:flex;gap:8px;margin-top:8px}
-  .plan-actions button{flex:1;padding:8px;border-radius:8px;border:none;
-    cursor:pointer;font-weight:700;font-size:13px}
+  .plan-actions button{
+    flex:1;padding:8px;border-radius:8px;
+    border:none;cursor:pointer;font-weight:700;font-size:13px;
+  }
   .btn-ok{background:var(--olive);color:#fff}
   .btn-cancel{background:#ddd;color:#333}
+
   .chat-input{display:flex;gap:6px;margin-top:8px}
-  .chat-input input{flex:1;padding:10px;border-radius:10px;border:1px solid #cbb894;
-    font-size:14px;font-family:inherit;background:#fff}
-  .chat-input button{padding:10px 14px;border-radius:10px;border:none;
-    cursor:pointer;background:var(--wood);color:#fff;font-weight:700;font-size:14px}
+  .chat-input input{
+    flex:1;padding:10px;border-radius:10px;
+    border:1px solid #cbb894;font-size:14px;
+    font-family:inherit;background:#fff;
+  }
+  .chat-input button{
+    padding:10px 14px;border-radius:10px;
+    border:none;cursor:pointer;
+    background:var(--wood);color:#fff;
+    font-weight:700;font-size:14px;
+  }
   .chat-input button:disabled{opacity:.5;cursor:wait}
+
   .toolbar{display:flex;gap:8px;margin-top:8px}
-  .toolbar button{flex:1;padding:9px;border-radius:10px;border:2px solid var(--wood);
-    background:#fffdf7;color:var(--wood-dark);font-weight:700;cursor:pointer;font-size:13px}
+  .toolbar button{
+    flex:1;padding:9px;border-radius:10px;
+    border:2px solid var(--wood);
+    background:var(--panel);
+    color:var(--wood-dark);
+    font-weight:700;cursor:pointer;font-size:13px;
+  }
   .toolbar button:hover{background:var(--cream)}
 
+  /* חיתוכים ומחיר */
   .cuts{list-style:none;padding:0;margin:0;font-size:13px}
-  .cuts li{display:flex;justify-content:space-between;gap:8px;
-    padding:6px 4px;border-bottom:1px dashed #d8c9ad}
-  .price-total{margin-top:8px;font-weight:800;color:var(--wood-dark);
-    font-size:15px;text-align:left}
-  .note{font-size:11px;color:#7a6a55;margin-top:6px;line-height:1.4}
+  .cuts li{
+    display:flex;justify-content:space-between;gap:8px;
+    padding:6px 4px;border-bottom:1px dashed #d8c9ad;
+  }
+  .price-total{
+    margin-top:8px;font-weight:800;
+    color:var(--wood-dark);font-size:15px;
+    text-align:left;
+  }
+  .note{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.4}
   .status{font-size:12px;color:var(--olive-dark);margin-top:6px;min-height:16px}
   .error{color:var(--danger)}
 </style>
@@ -138,6 +248,7 @@
 /* ============================================================
    BUILD LAB — לוגיקה
    ============================================================ */
+
 const MATERIALS = {
   iron:      { name:"ברזל",       color:[0.36,0.37,0.40], metal:0.85, rough:0.45, pricePerKg:14 },
   oak:       { name:"עץ אלון",    color:[0.62,0.44,0.24], metal:0.05, rough:0.75, pricePerKg:22 },
@@ -526,17 +637,3 @@ function applyPlan(plan){
 function parseRequestToPlan(text){
   const plan = {};
   const matMap = [
-    [/ברזל|פלדה/, "iron"], [/אלון/, "oak"], [/דיקט/, "plywood"],
-    [/אלומיניום/, "aluminum"], [/נירוסטה/, "stainless"]
-  ];
-  for(const [re, key] of matMap){
-    if(re.test(text)){ plan.mat = key; break; }
-  }
-  const dimMatch = text.match(/(\d{2,3})\s*[×xX*]\s*(\d{2,3})\s*[×xX*]\s*(\d{2,3})/);
-  if(dimMatch){
-    plan.dims = { L:+dimMatch[1], W:+dimMatch[2], H:+dimMatch[3] };
-  }
-  // כלל ברזל: אם החומר הוא ברזל, לא מאפשרים מעבר לעץ/דיקט
-  if(plan.mat && currentMat === "iron" && (plan.mat === "oak" || plan.mat === "plywood")){
-    // חסימה — ברזל נשאר ברזל
-    return { blocked:
